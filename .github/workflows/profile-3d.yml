@@ -1,29 +1,72 @@
-name: generate animation
+
+name: GitHub-Profile-3D-Contrib
 
 on:
-  schedule:
-    - cron: "0 0 * * *"
   workflow_dispatch:
+  schedule:
+    - cron: "0 18 * * *"
 
 permissions:
   contents: write
 
 jobs:
-  generate:
+  build:
+    name: Generate 3D Contribution Graph
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+
     steps:
-      - name: generate github-contribution-grid-snake.svg
-        uses: Platane/snk/svg-only@v3
+      - name: Checkout Repository
+        uses: actions/checkout@v5
         with:
-          github_user_name: yash-verma0024
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-      - name: push github-contribution-grid-snake.svg to the output branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
-        with:
-          target_branch: output
-          build_dir: dist
+          ref: main
+          fetch-depth: 1
+
+      - name: Diagnose Git Configuration
+        run: |
+          echo "===== GIT VERSION ====="
+          git --version
+
+          echo "===== REPOSITORY OBJECT FORMAT ====="
+          git rev-parse --show-object-format
+
+          echo "===== REMOTE ====="
+          git remote -v
+
+          echo "===== CURRENT BRANCH ====="
+          git branch --show-current
+
+          echo "===== REPOSITORY STATUS ====="
+          git status
+
+      - name: Generate 3D Contribution Graph
+        uses: yoshi389111/github-profile-3d-contrib@latest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          GIT_TRACE: "1"
+
+      - name: Verify Generated Images
+        run: |
+          echo "Checking generated files..."
+
+          if [ ! -f "profile-3d-contrib/profile-green-animate.svg" ]; then
+            echo "ERROR: Green SVG not found"
+            exit 1
+          fi
+
+          echo "SUCCESS: Green SVG generated"
+          ls -lh profile-3d-contrib/
+
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add profile-3d-contrib/
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update 3D contribution graph"
+            git push origin main
+          fi
