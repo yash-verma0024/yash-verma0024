@@ -246,7 +246,11 @@ I enjoy developing applications from the ground up, exploring software architect
 
 ### Every contribution builds something bigger.
 
-![3D Contribution Grid](./profile-3d-contrib/profile-night-rainbow.svg)
+<img
+  src="https://raw.githubusercontent.com/yash-verma0024/yash-verma0024/main/profile-3d-contrib/profile-night-rainbow.svg"
+  width="100%"
+  alt="3D Rainbow Contribution Graph"
+/>
 
 </div>
 
