@@ -246,7 +246,7 @@ I enjoy developing applications from the ground up, exploring software architect
 
 ### Every contribution builds something bigger.
 
-<img src="https://raw.githubusercontent.com/yash-verma0024/yash-verma0024/output/profile-3d-contrib/profile-green-animate.svg" width="100%" alt="3D Contribution Grid"/>
+![3D Contribution Grid](./profile-3d-contrib/profile-night-rainbow.svg)
 
 </div>
 
