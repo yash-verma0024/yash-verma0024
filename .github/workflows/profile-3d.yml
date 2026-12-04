@@ -16,35 +16,43 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Checkout your profile repository
+      # Step 1: Checkout SHA-256 compatible repository
       - name: Checkout Repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 1
+          persist-credentials: true
 
-      # Step 2: Generate 3D contribution images
+      # Step 2: Verify checkout
+      - name: Verify Repository
+        run: |
+          echo "Repository checkout successful"
+          git --version
+          git rev-parse --show-object-format
+          git branch --show-current
+
+      # Step 3: Generate contribution graph
       - name: Generate 3D Contribution Graph
         uses: yoshi389111/github-profile-3d-contrib@latest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
 
-      # Step 3: Check generated files
+      # Step 4: Verify generated SVG
       - name: Verify Generated Images
         run: |
-          echo "Checking generated contribution images..."
+          echo "Checking generated images..."
 
           if [ ! -f "profile-3d-contrib/profile-green-animate.svg" ]; then
-            echo "ERROR: Green contribution image was not generated."
+            echo "ERROR: Contribution SVG not found"
             exit 1
           fi
 
-          echo "SUCCESS: Contribution image found."
-
+          echo "SUCCESS: SVG generated"
           ls -lh profile-3d-contrib/
 
-      # Step 4: Commit and push generated images
+      # Step 5: Commit and push
       - name: Commit and Push
         run: |
           git config user.name "github-actions[bot]"
@@ -53,9 +61,9 @@ jobs:
           git add profile-3d-contrib/
 
           if git diff --cached --quiet; then
-            echo "No changes detected. Images are already up to date."
+            echo "No changes detected"
           else
             git commit -m "Update 3D contribution graph"
             git push origin main
-            echo "SUCCESS: Generated images committed and pushed."
+            echo "Contribution graph updated successfully"
           fi
