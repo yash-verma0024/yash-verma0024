@@ -1,0 +1,61 @@
+
+name: GitHub-Profile-3D-Contrib
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Generate 3D Contribution Graph
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout your profile repository
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+
+      # Step 2: Generate 3D contribution images
+      - name: Generate 3D Contribution Graph
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      # Step 3: Check generated files
+      - name: Verify Generated Images
+        run: |
+          echo "Checking generated contribution images..."
+
+          if [ ! -f "profile-3d-contrib/profile-green-animate.svg" ]; then
+            echo "ERROR: Green contribution image was not generated."
+            exit 1
+          fi
+
+          echo "SUCCESS: Contribution image found."
+
+          ls -lh profile-3d-contrib/
+
+      # Step 4: Commit and push generated images
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add profile-3d-contrib/
+
+          if git diff --cached --quiet; then
+            echo "No changes detected. Images are already up to date."
+          else
+            git commit -m "Update 3D contribution graph"
+            git push origin main
+            echo "SUCCESS: Generated images committed and pushed."
+          fi
