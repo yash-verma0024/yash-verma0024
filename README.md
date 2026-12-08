@@ -105,7 +105,7 @@ I enjoy developing applications from the ground up, exploring software architect
 <img src="https://infra.smartlylabs.ai/_next/image?url=%2Fbadges%2Fglobe.png&w=256&q=75&dpl=dpl_ErfqFRZwWq3WZpXpi1dLgqjiWx4Q" width = 80/>
 
 <br/>
-<img src="https://assets.leetcode.com/static_assets/others/Quest_data.gif">
+<img src="https://assets.leetcode.com/static_assets/others/Quest_data.gif width = 80/">
 
 </div>
 
